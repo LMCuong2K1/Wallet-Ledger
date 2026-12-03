@@ -6,6 +6,10 @@ import org.springframework.stereotype.Service;
 @Component
 @Service("sms")
 public class SMSService implements MessageService {
+    @Override
+    public ChannelMessage getChannelMessage() {
+        return ChannelMessage.SMS;
+    }
 
     @Override
     public String sendMessage(){

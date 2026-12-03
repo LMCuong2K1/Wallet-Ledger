@@ -7,6 +7,11 @@ import org.springframework.stereotype.Service;
 @Component
 @Service("zalo")
 public class ZaloService implements MessageService{
+
+    @Override
+    public ChannelMessage getChannelMessage(){
+        return ChannelMessage.ZALO;
+    }
     @Override
     public String sendMessage(){
         return "Zalo Message is sending...";
