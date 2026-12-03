@@ -10,7 +10,7 @@ public class ZaloService implements MessageService{
 
     @Override
     public ChannelMessage getChannelMessage(){
-        return ChannelMessage.ZALO;
+        return ChannelMessage.zalo;
     }
     @Override
     public String sendMessage(){

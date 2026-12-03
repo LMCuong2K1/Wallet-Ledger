@@ -14,7 +14,7 @@ import java.util.Map;
 public class NotificationController {
     private final Map<ChannelMessage, MessageService> services = new EnumMap<>(ChannelMessage.class);
 
-    //public NotificationController(@Qualifier(""))Qualifier để chọn một đối tượng cụ thể
+    //public NotificationController(@Qualifier("tên class chữ cái đầu viết thường"))Qualifier để chọn một đối tượng cụ thể
 
     public NotificationController(List<MessageService> services){
         for (MessageService messageService: services){

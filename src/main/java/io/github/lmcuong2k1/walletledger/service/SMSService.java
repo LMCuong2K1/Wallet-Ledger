@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 public class SMSService implements MessageService {
     @Override
     public ChannelMessage getChannelMessage() {
-        return ChannelMessage.SMS;
+        return ChannelMessage.sms;
     }
 
     @Override
