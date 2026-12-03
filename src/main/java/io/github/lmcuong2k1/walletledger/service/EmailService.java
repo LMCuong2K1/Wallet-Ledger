@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 
 @Component
 @Service("email")
-public class EmailService implements MessageInterface{
+public class EmailService implements MessageService {
 
     @Override
     public String sendMessage(){
