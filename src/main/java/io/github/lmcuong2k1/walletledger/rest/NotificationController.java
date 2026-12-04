@@ -2,6 +2,7 @@ package io.github.lmcuong2k1.walletledger.rest;
 
 import io.github.lmcuong2k1.walletledger.service.ChannelMessage;
 import io.github.lmcuong2k1.walletledger.service.MessageService;
+import jakarta.annotation.PostConstruct;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
