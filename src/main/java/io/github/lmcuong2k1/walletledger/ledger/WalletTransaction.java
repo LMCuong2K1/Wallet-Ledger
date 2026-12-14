@@ -25,7 +25,7 @@ public class WalletTransaction {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "wallet_id",referencedColumnName = "id")
+    @JoinColumn(name = "wallet_id",referencedColumnName = "id",nullable = false)
     private Wallet wallet;
 
     @Column(name = "reference_id", nullable = false)
@@ -37,13 +37,13 @@ public class WalletTransaction {
     @Column(name = "direction")
     private String direction;
 
-    @Column(name = "amount")
+    @Column(name = "amount",nullable = false)
     private Long amount;
 
-    @Column(name = "balance_before")
+    @Column(name = "balance_before", nullable = false)
     private Long balanceBefore;
 
-    @Column(name = "balance_after")
+    @Column(name = "balance_after",nullable = false)
     private Long balanceAfter;
 
     @Column(name = "created_at")
