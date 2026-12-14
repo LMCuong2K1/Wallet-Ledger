@@ -1,0 +1,66 @@
+package io.github.lmcuong2k1.walletledger.ledger;
+
+import io.github.lmcuong2k1.walletledger.user.User;
+import io.github.lmcuong2k1.walletledger.wallet.Wallet;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity(name = "WalletTransaction")
+@Table(name = "wallet_transactions",indexes = @Index(name = "idx_wtx_reference",columnList = "reference_id"))
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+public class WalletTransaction {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "wallet_id",referencedColumnName = "id")
+    private Wallet wallet;
+
+    @Column(name = "reference_id", nullable = false)
+    private String referenceId;
+
+    @Column(name = "type")
+    private String type;
+
+    @Column(name = "direction")
+    private String direction;
+
+    @Column(name = "amount")
+    private Long amount;
+
+    @Column(name = "balance_before")
+    private Long balanceBefore;
+
+    @Column(name = "balance_after")
+    private Long balanceAfter;
+
+    @Column(name = "created_at")
+    @CreationTimestamp
+    private Instant createdAt;
+
+    @Column(name = "description")
+    private String description;
+
+    public WalletTransaction(Wallet wallet, String referenceId, String type, String direction, Long amount, Long balanceBefore, Long balanceAfter, String description) {
+        this.wallet = wallet;
+        this.referenceId = referenceId;
+        this.type = type;
+        this.direction = direction;
+        this.amount = amount;
+        this.balanceBefore = balanceBefore;
+        this.balanceAfter = balanceAfter;
+        this.description = description;
+    }
+}
