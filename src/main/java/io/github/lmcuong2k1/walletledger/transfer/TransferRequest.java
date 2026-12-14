@@ -25,14 +25,14 @@ public class TransferRequest {
     @Column(name = "reference_id",unique = true,nullable = false)
     private String referenceId;
 
-    @Column(name = "request_hash")
+    @Column(name = "request_hash",nullable = false)
     private String requestHash;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "request_user_id",referencedColumnName = "id")
+    @JoinColumn(name = "request_user_id",referencedColumnName = "id",nullable = false)
     private User requestUser;
 
-    @Column(name = "idempotency_key")
+    @Column(name = "idempotency_key",nullable = false)
     private String idempotencyKey;
 
     @Column(name = "created_at")
