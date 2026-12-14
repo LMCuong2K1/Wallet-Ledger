@@ -37,7 +37,8 @@ public class User {
     private UserRole userRole = UserRole.USER;
 
     @Column(name = "status",length = 20)
-    private String status = UserStatus.STATUS_ACTIVE;
+    @Enumerated(EnumType.STRING)
+    private UserStatus status = UserStatus.ACTIVE;
 
     @Column(name = "created_at")
     @CreationTimestamp
@@ -50,7 +51,7 @@ public class User {
     @Column(name = "token_version")
     private int tokenVersion =0;
 
-    public User(String fullName, String email, String passwordHash, UserRole userRole, String status, int tokenVersion) {
+    public User(String fullName, String email, String passwordHash, UserRole userRole, UserStatus status, int tokenVersion) {
         this.fullName = fullName;
         this.email = email;
         this.passwordHash = passwordHash;
