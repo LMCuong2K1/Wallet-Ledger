@@ -67,4 +67,13 @@ public class User {
         this.passwordHash = passwordHash;
         this.role = role;
     }
+    public User(String fullName, String email, String passwordHash) {
+        this.fullName = fullName;
+        this.email = email;
+        this.passwordHash = passwordHash;
+    }
+    public User( String email, String passwordHash) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+    }
 }
