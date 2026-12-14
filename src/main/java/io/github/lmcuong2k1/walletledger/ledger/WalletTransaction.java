@@ -32,9 +32,11 @@ public class WalletTransaction {
     private String referenceId;
 
     @Column(name = "transaction_type",length = 20,nullable = false)
+    @Enumerated(EnumType.STRING)
     private TransactionType transactionType;
 
     @Column(name = "direction",length = 20,nullable = false)
+    @Enumerated(EnumType.STRING)
     private Direction direction;
 
     @Column(name = "amount",nullable = false)
