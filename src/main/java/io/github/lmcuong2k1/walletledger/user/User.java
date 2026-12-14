@@ -1,7 +1,6 @@
 package io.github.lmcuong2k1.walletledger.user;
 
 
-import io.github.lmcuong2k1.walletledger.role.Role;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -10,7 +9,6 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
-import java.sql.Date;
 import java.time.Instant;
 
 @Entity(name = "User")
@@ -34,9 +32,9 @@ public class User {
     @Column(name = "password_hash",length = 60,nullable = false)
     private String passwordHash;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "role_id",nullable = false)
-    private Role role;
+    @Column(name = "user_role",length = 20,nullable = false)
+    @Enumerated(EnumType.STRING)
+    private UserRole userRole = UserRole.USER;
 
     @Column(name = "status",length = 20)
     private String status = UserStatus.STATUS_ACTIVE;
@@ -52,20 +50,20 @@ public class User {
     @Column(name = "token_version")
     private int tokenVersion =0;
 
-    public User(String fullName, String email, String passwordHash, Role role, String status, int tokenVersion) {
+    public User(String fullName, String email, String passwordHash, UserRole userRole, String status, int tokenVersion) {
         this.fullName = fullName;
         this.email = email;
         this.passwordHash = passwordHash;
-        this.role = role;
+        this.userRole = userRole;
         this.status = status;
         this.tokenVersion = tokenVersion;
     }
 
-    public User(String fullName, String email, String passwordHash, Role role) {
+    public User(String fullName, String email, String passwordHash, UserRole userRole) {
         this.fullName = fullName;
         this.email = email;
         this.passwordHash = passwordHash;
-        this.role = role;
+        this.userRole = userRole;
     }
     public User(String fullName, String email, String passwordHash) {
         this.fullName = fullName;
