@@ -34,8 +34,8 @@ public class WalletTransaction {
     @Column(name = "transaction_type",length = 20,nullable = false)
     private TransactionType transactionType;
 
-    @Column(name = "direction")
-    private String direction;
+    @Column(name = "direction",length = 20,nullable = false)
+    private Direction direction;
 
     @Column(name = "amount",nullable = false)
     private Long amount;
@@ -53,7 +53,7 @@ public class WalletTransaction {
     @Column(name = "description")
     private String description;
 
-    public WalletTransaction(Wallet wallet, String referenceId, TransactionType transactionType, String direction, Long amount, Long balanceBefore, Long balanceAfter, String description) {
+    public WalletTransaction(Wallet wallet, String referenceId, TransactionType transactionType, Direction direction, Long amount, Long balanceBefore, Long balanceAfter, String description) {
         this.wallet = wallet;
         this.referenceId = referenceId;
         this.transactionType = transactionType;
