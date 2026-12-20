@@ -1,4 +1,4 @@
-package io.github.lmcuong2k1.walletledger.transfer;
+package io.github.lmcuong2k1.walletledger.transfer.entity;
 
 import io.github.lmcuong2k1.walletledger.user.User;
 import jakarta.persistence.*;
